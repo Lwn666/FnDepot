@@ -58,6 +58,18 @@
               "size": 73015740
             }
           }
+        },
+        "1.4.343": {
+          "changelog": "1.4.343：修复 cmd/main 启动竞态（子进程刚 fork 未 exec 完时 /proc/<pid>/cmdline 为空导致误判启动失败并遗留孤儿进程占用 6768 端口）；启动失败与启动前自动清理残留 console/orcad 进程，确保停用/启用可恢复。",
+          "updated_at": "2026-12-28T16:35:27+08:00",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/Lwn666/fn-orca/releases/download/v1.4.343/Orca-1.4.343-x86.fpk",
+              "sha256": "9843d92003a62fc400cb31a0b3f0703a06e7a0efbfb9ad9bf4c837825d6148a0",
+              "size": 73021447
+            }
+          }
         }
       }
     },
