@@ -21,11 +21,11 @@
 
 | 应用键名 | 显示名称 | 当前版本 | 架构 | 分类 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Orca` | Orca | `1.4.340` | `x86` | `编程开发`, `AI赋能` | Orca 远程服务端（orcad）与 Web 控制台，上游仓库 [Lwn666/fn-orca](https://github.com/Lwn666/fn-orca) |
+| `Orca` | Orca | `1.4.341` | `x86` | `编程开发`, `AI赋能` | Orca 远程服务端（orcad）与 Web 控制台，上游仓库 [Lwn666/fn-orca](https://github.com/Lwn666/fn-orca) |
 
 > **分类说明**：FnDepot V2 规范仅允许固定分类（`影音娱乐`、`系统工具`、`编程开发`、`AI赋能`、`生活服务`、`智能智控`、`教育学习`、`游戏地带`、`硬件驱动`），使用非规范分类会导致客户端跳过该应用，因此 Orca 使用 `["编程开发", "AI赋能"]`。
 >
-> **安装包待发布说明**：仓库初始化时尚未上传真实的 `Orca-1.4.340-x86.fpk` 安装包，因此 `fnpack.json` 中暂未填入 `sha256` 与 `size` 字段（避免无效占位哈希触发校验失败）。打包完成后请使用下方发布脚本自动写入真实的 `download_url`、`sha256` 与 `size`。
+> **安装包说明**：当前 `1.4.341` 指向 [Lwn666/fn-orca v1.4.341 GitHub Release](https://github.com/Lwn666/fn-orca/releases/tag/v1.4.341) 的未签名 `.fpk`（含真实 `sha256` 与 `size` 校验）。
 
 ## 目录结构
 
@@ -48,7 +48,7 @@ FnDepot/
 ### 方式一：将 `.fpk` 复制到仓库 `Orca/fpk/` 目录
 
 ```bash
-./scripts/publish-fpk.sh /path/to/Orca.fpk --version 1.4.340
+./scripts/publish-fpk.sh /path/to/Orca.fpk --version 1.4.341
 ```
 
 脚本会将文件复制到 `./Orca/fpk/Orca-1.4.340-x86.fpk`，并将 `download_url` 设为 `./Orca/fpk/Orca-1.4.340-x86.fpk`，同时更新 `sha256`、`size` 和 `updated_at`。
@@ -59,9 +59,9 @@ FnDepot/
 2. 执行脚本并传入 Release 下载链接：
 
 ```bash
-./scripts/publish-fpk.sh /path/to/Orca-1.4.340-x86.fpk \
-  --version 1.4.340 \
-  --url https://github.com/Lwn666/fn-orca/releases/download/v1.4.340/Orca-1.4.340-x86.fpk \
+./scripts/publish-fpk.sh /path/to/Orca-1.4.341-x86.fpk \
+  --version 1.4.341 \
+  --url https://github.com/Lwn666/fn-orca/releases/download/v1.4.341/Orca-1.4.341-x86.fpk \
   --changelog "更新说明"
 ```
 
@@ -84,7 +84,7 @@ FnDepot/
 jq empty fnpack.json
 bash -n scripts/publish-fpk.sh
 git add fnpack.json Orca scripts
-git commit -m "chore(Orca): publish 1.4.340"
+git commit -m "chore(Orca): publish 1.4.341"
 git push origin main
 ```
 
