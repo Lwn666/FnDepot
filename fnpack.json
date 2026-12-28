@@ -37,6 +37,44 @@
           }
         }
       }
+    },
+    "fn-agent-browser": {
+      "display_name": "Agent 浏览器",
+      "desc": "<p>给 AI Agent 用的真实浏览器：持久登录态、NAS 网络位置；在飞牛 App 里实时观察 Agent 正在看的页面，需要时接管操作。支持本机用户授权与远程令牌接入，调用方空间互相隔离。</p><p>支持首页快捷入口、收藏与历史、接管文件上传与下载保存、空闲环境自动休眠。依赖 nodejs_v22；需管理员授权；内嵌 Chrome for Testing 159；仅 x86。</p>",
+      "platform": ["x86"],
+      "categories": ["AI赋能", "系统工具"],
+      "icon_url": "./fn-agent-browser/ICON_256.PNG",
+      "preview_urls": [
+        "./fn-agent-browser/Preview/1.png",
+        "./fn-agent-browser/Preview/2.png",
+        "./fn-agent-browser/Preview/3.png",
+        "./fn-agent-browser/Preview/4.png",
+        "./fn-agent-browser/Preview/5.png"
+      ],
+      "readme_url": "./fn-agent-browser/README.md",
+      "bug_report_url": "https://github.com/Lwn666/fn-agent-browser/issues",
+      "maintainer": "Lwn666",
+      "maintainer_url": "https://github.com/Lwn666/fn-agent-browser",
+      "distributor": "Lwn666",
+      "distributor_url": "https://github.com/Lwn666/fn-agent-browser",
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "service_port": "",
+      "releases": {
+        "1.2.43": {
+          "changelog": "1.2.43-rc.1（未签名测试包）：基于 21ccb98 的本地 1.2.43 上架前优化候选构建（含尚未合入 main 的改动）。帮助新增用户协议（草案），补充隐私与第三方许可声明，收紧运行日志 bridge.log 权限为 0600，修复旧看门狗 PID 误停风险，区分本地未签名调试包与正式签名包。保留 1.2.42 接管文件上传/下载、首页快捷入口、收藏历史与按环境空闲休眠。仅限测试，待 Chrome/SDK 许可确认与正式证书签名后方可提交飞牛应用中心。",
+          "updated_at": "2026-12-28T15:20:51+08:00",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/Lwn666/fn-agent-browser/releases/download/v1.2.43-rc.1/fn-agent-browser-1.2.43-unsigned-debug.fpk",
+              "sha256": "4c80dfab5f069445ac8004434f67a85b35f3679b01be7dbc0d633b11b34f476c",
+              "size": 166893702
+            }
+          }
+        }
+      }
     }
   }
 }

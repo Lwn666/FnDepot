@@ -1,6 +1,6 @@
 # Lwn666 飞牛应用源（FnDepot V2）
 
-这是一个遵循 [EWEDLCM/FnDepot V2 规范](https://github.com/EWEDLCM/FnDepot) 的飞牛 fnOS 第三方应用源，收录 [Orca for fnOS](https://github.com/Lwn666/fn-orca) 等第三方应用。
+这是一个遵循 [EWEDLCM/FnDepot V2 规范](https://github.com/EWEDLCM/FnDepot) 的飞牛 fnOS 第三方应用源，收录 [Orca for fnOS](https://github.com/Lwn666/fn-orca)、[Agent 浏览器（fn-agent-browser）](https://github.com/Lwn666/fn-agent-browser) 等第三方应用。
 
 > 提示：V2 格式索引需要 **FnDepot 客户端 > 0.0.7**。
 
@@ -22,10 +22,13 @@
 | 应用键名 | 显示名称 | 当前版本 | 架构 | 分类 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Orca` | Orca | `1.4.341` | `x86` | `编程开发`, `AI赋能` | Orca 远程服务端（orcad）与 Web 控制台，上游仓库 [Lwn666/fn-orca](https://github.com/Lwn666/fn-orca) |
+| `fn-agent-browser` | Agent 浏览器 | `1.2.43` | `x86` | `AI赋能`, `系统工具` | 给 AI Agent 用的真实浏览器，支持实时观察与人工接管，上游仓库 [Lwn666/fn-agent-browser](https://github.com/Lwn666/fn-agent-browser) |
 
-> **分类说明**：FnDepot V2 规范仅允许固定分类（`影音娱乐`、`系统工具`、`编程开发`、`AI赋能`、`生活服务`、`智能智控`、`教育学习`、`游戏地带`、`硬件驱动`），使用非规范分类会导致客户端跳过该应用，因此 Orca 使用 `["编程开发", "AI赋能"]`。
+> **分类说明**：FnDepot V2 规范仅允许固定分类（`影音娱乐`、`系统工具`、`编程开发`、`AI赋能`、`生活服务`、`智能智控`、`教育学习`、`游戏地带`、`硬件驱动`），使用非规范分类会导致客户端跳过该应用，因此 Orca 使用 `["编程开发", "AI赋能"]`，Agent 浏览器使用 `["AI赋能", "系统工具"]`。
 >
-> **安装包说明**：当前 `1.4.341` 指向 [Lwn666/fn-orca v1.4.341 GitHub Release](https://github.com/Lwn666/fn-orca/releases/tag/v1.4.341) 的未签名 `.fpk`（含真实 `sha256` 与 `size` 校验）。
+> **安装包说明**：
+> - Orca 当前 `1.4.341` 指向 [Lwn666/fn-orca v1.4.341 GitHub Release](https://github.com/Lwn666/fn-orca/releases/tag/v1.4.341) 的未签名 `.fpk`（含真实 `sha256` 与 `size` 校验）。
+> - Agent 浏览器当前 `1.2.43` 指向 [Lwn666/fn-agent-browser v1.2.43-rc.1 GitHub Pre-release](https://github.com/Lwn666/fn-agent-browser/releases/tag/v1.2.43-rc.1) 的**未签名测试包**（基于 `21ccb98` 的本地候选构建，含真实 `sha256` 与 `size` 校验；待第三方许可确认与正式证书签名后方可提交飞牛应用中心）。
 
 ## 目录结构
 
@@ -35,10 +38,15 @@ FnDepot/
 ├── README.md              # 源说明与发布指引
 ├── scripts/
 │   └── publish-fpk.sh     # 发布新版本 FPK 并更新 fnpack.json
-└── Orca/
-    ├── ICON_256.PNG       # 应用图标
+├── Orca/
+│   ├── ICON_256.PNG       # 应用图标
+│   ├── README.md          # 应用详情页 README
+│   └── fpk/               # 存放仓库内直传的 .fpk（如使用 Release URL 可为空）
+└── fn-agent-browser/
+    ├── ICON_256.PNG       # 应用图标（原版方案 A）
     ├── README.md          # 应用详情页 README
-    └── fpk/               # 存放仓库内直传的 .fpk（如使用 Release URL 可为空）
+    ├── Preview/           # 应用预览截图（示例数据与模拟视口）
+    └── fpk/               # 不直传大文件（>100 MB），托管于 GitHub Release
 ```
 
 ## 发布新版本
@@ -91,4 +99,5 @@ git push origin main
 ## 问题反馈
 
 - Orca 应用相关问题：[Lwn666/fn-orca Issues](https://github.com/Lwn666/fn-orca/issues)
+- Agent 浏览器相关问题：[Lwn666/fn-agent-browser Issues](https://github.com/Lwn666/fn-agent-browser/issues)
 - 应用源索引相关问题：[Lwn666/FnDepot Issues](https://github.com/Lwn666/FnDepot/issues)
