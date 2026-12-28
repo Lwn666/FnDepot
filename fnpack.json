@@ -41,6 +41,18 @@
               "size": 73021091
             }
           }
+        },
+        "1.4.342": {
+          "changelog": "1.4.342：Agent 配置抽屉新增「模型测试」连通性测试（支持 OpenAI Responses / Chat / Anthropic Messages）；完成飞牛商店上架规范加固（正式签名构建、自更新迁移至 ${TRIM_PKGVAR}/server 并保留随包回退、全写接口 CSRF/Content-Type 校验、端口冲突校验、卸载清理迁移备份与新建中转站 draftOnly 隔离）；新增未签名 .fpk 自动构建发布工作流。",
+          "updated_at": "2026-12-28T16:07:13+08:00",
+          "os_min_version": "1.2.1200",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/Lwn666/fn-orca/releases/download/v1.4.342/Orca-1.4.342-x86.fpk",
+              "sha256": "833d9de47fd0b413e9ef67a4775bc76967dbe41099dd8e41c99688dad8c20837",
+              "size": 73015740
+            }
+          }
         }
       }
     },
