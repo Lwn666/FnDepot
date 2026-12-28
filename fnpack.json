@@ -38,7 +38,7 @@
         "1.4.341": {
           "changelog": "1.4.341：控制台重构为「工作台 / Agents 与中转站 / 系统与日志」三标签与右侧滑出抽屉；支持多中转站与 OpenAI Responses 协议、单 Agent 模型连通性测试；在线自更新迁移至可写数据目录 ${TRIM_PKGVAR}/server 并保留随包安装目录回退；默认走正式签名打包并校验版本/架构一致性及端口冲突。",
           "updated_at": "2026-12-28T15:08:38+08:00",
-          "os_min_version": "1.2.1200",
+          "os_min_version": "1.2.0",
           "packages": {
             "x86": {
               "download_url": "https://github.com/Lwn666/fn-orca/releases/download/v1.4.341/Orca-1.4.341-x86.fpk",
@@ -50,7 +50,7 @@
         "1.4.342": {
           "changelog": "1.4.342：Agent 配置抽屉新增「模型测试」连通性测试（支持 OpenAI Responses / Chat / Anthropic Messages）；完成飞牛商店上架规范加固（正式签名构建、自更新迁移至 ${TRIM_PKGVAR}/server 并保留随包回退、全写接口 CSRF/Content-Type 校验、端口冲突校验、卸载清理迁移备份与新建中转站 draftOnly 隔离）；新增未签名 .fpk 自动构建发布工作流。",
           "updated_at": "2026-12-28T16:07:13+08:00",
-          "os_min_version": "1.2.1200",
+          "os_min_version": "1.2.0",
           "packages": {
             "x86": {
               "download_url": "https://github.com/Lwn666/fn-orca/releases/download/v1.4.342/Orca-1.4.342-x86.fpk",
