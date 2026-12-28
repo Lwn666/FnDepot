@@ -22,13 +22,13 @@
 | 应用键名 | 显示名称 | 当前版本 | 架构 | 分类 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Orca` | Orca | `1.4.341` | `x86` | `编程开发`, `AI赋能` | Orca 远程服务端（orcad）与 Web 控制台，上游仓库 [Lwn666/fn-orca](https://github.com/Lwn666/fn-orca) |
-| `fn-agent-browser` | Agent 浏览器 | `1.2.43` | `x86` | `AI赋能`, `系统工具` | 给 AI Agent 用的真实浏览器，支持实时观察与人工接管，上游仓库 [Lwn666/fn-agent-browser](https://github.com/Lwn666/fn-agent-browser) |
+| `fn-agent-browser` | Agent 浏览器 | `1.2.44` | `x86` | `AI赋能`, `系统工具` | 给 AI Agent 用的真实浏览器，支持实时观察与人工接管，上游仓库 [Lwn666/fn-agent-browser](https://github.com/Lwn666/fn-agent-browser) |
 
 > **分类说明**：FnDepot V2 规范仅允许固定分类（`影音娱乐`、`系统工具`、`编程开发`、`AI赋能`、`生活服务`、`智能智控`、`教育学习`、`游戏地带`、`硬件驱动`），使用非规范分类会导致客户端跳过该应用，因此 Orca 使用 `["编程开发", "AI赋能"]`，Agent 浏览器使用 `["AI赋能", "系统工具"]`。
 >
 > **安装包说明**：
 > - Orca 当前 `1.4.341` 指向 [Lwn666/fn-orca v1.4.341 GitHub Release](https://github.com/Lwn666/fn-orca/releases/tag/v1.4.341) 的未签名 `.fpk`（含真实 `sha256` 与 `size` 校验）。
-> - Agent 浏览器当前 `1.2.43` 指向 [Lwn666/fn-agent-browser v1.2.43-rc.1 GitHub Pre-release](https://github.com/Lwn666/fn-agent-browser/releases/tag/v1.2.43-rc.1) 的**未签名测试包**（基于 `21ccb98` 的本地候选构建，含真实 `sha256` 与 `size` 校验；待第三方许可确认与正式证书签名后方可提交飞牛应用中心）。该候选包占用 `1.2.43` 版本号（fnOS 版本格式只允许 `x.y.z[-r]`，不能用 SemVer 预发布号；已发布版本按规范不可变），**后续正式签名版将从 `1.2.44` 起发布**，已装 `1.2.43` 的用户届时会正常收到升级提示。
+> - Agent 浏览器当前 `1.2.44` 指向 [Lwn666/fn-agent-browser v1.2.44-rc.1 GitHub Pre-release](https://github.com/Lwn666/fn-agent-browser/releases/tag/v1.2.44-rc.1) 的**未签名测试包**（极简现代浏览器风 UI v1 改版 + 1.2.43 上架前优化候选，基于 `21ccb98` 本地构建，含真实 `sha256` 与 `size` 校验；`1.2.43` 历史条目已保留在 `fnpack.json`；待第三方许可确认与正式证书签名后方可提交飞牛应用中心，**后续正式签名版将从 `1.2.45` 起发布**）。
 
 ## 目录结构
 

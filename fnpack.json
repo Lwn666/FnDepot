@@ -10,8 +10,13 @@
     "Orca": {
       "display_name": "Orca",
       "desc": "Orca（stablyai/orca）远程服务端与 Web 控制台：把飞牛当作 Orca 常驻主机，支持电脑/手机客户端配对连接，并行运行 Claude Code、DeepSeek Harness、Codex、OpenCode 等 CLI agents。内置多中转站/多协议管理、自动探测与包装脚本、在线自更新、可选 TCP 密码直连与日志查看。",
-      "platform": ["x86"],
-      "categories": ["编程开发", "AI赋能"],
+      "platform": [
+        "x86"
+      ],
+      "categories": [
+        "编程开发",
+        "AI赋能"
+      ],
       "icon_url": "./Orca/ICON_256.PNG",
       "preview_urls": [
         "./Orca/Preview/1.png",
@@ -59,8 +64,13 @@
     "fn-agent-browser": {
       "display_name": "Agent 浏览器",
       "desc": "<p>给 AI Agent 用的真实浏览器：持久登录态、NAS 网络位置；在飞牛 App 里实时观察 Agent 正在看的页面，需要时接管操作。支持本机用户授权与远程令牌接入，调用方空间互相隔离。</p><p>支持首页快捷入口、收藏与历史、接管文件上传与下载保存、空闲环境自动休眠。依赖 nodejs_v22；需管理员授权；内嵌 Chrome for Testing 159；仅 x86。</p>",
-      "platform": ["x86"],
-      "categories": ["AI赋能", "系统工具"],
+      "platform": [
+        "x86"
+      ],
+      "categories": [
+        "AI赋能",
+        "系统工具"
+      ],
       "icon_url": "./fn-agent-browser/ICON_256.PNG",
       "preview_urls": [
         "./fn-agent-browser/Preview/1.png",
@@ -90,6 +100,18 @@
               "download_url": "https://github.com/Lwn666/fn-agent-browser/releases/download/v1.2.43-rc.1/fn-agent-browser-1.2.43-unsigned-debug.fpk",
               "sha256": "4c80dfab5f069445ac8004434f67a85b35f3679b01be7dbc0d633b11b34f476c",
               "size": 166893702
+            }
+          }
+        },
+        "1.2.44": {
+          "changelog": "1.2.44-rc.1（未签名测试包）：极简现代浏览器风 UI v1 改版 + 1.2.43 上架前优化候选（基于 21ccb98 本地构建，未合入 main）。桌面端 1.5 层整合工具栏、胶囊标签、无框地址栏与居中毛玻璃底栏；手机端紧凑深色顶栏与圆角毛玻璃浮动操作条；重做首页 3×3 宫格、分组历史与双卡文件管理；保留 1.2.43 用户协议、隐私声明、bridge.log 0600 权限、旧看门狗 PID 防护及签名门禁。仅限测试，待 Chrome/SDK 许可确认与正式证书签名后方可提交飞牛应用中心。",
+          "updated_at": "2026-12-28T16:10:00+08:00",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/Lwn666/fn-agent-browser/releases/download/v1.2.44-rc.1/fn-agent-browser-1.2.44-unsigned-debug.fpk",
+              "sha256": "cf1d34ef59c2c547df5010c6ce601ced03e0c20d0572d0d1eb017b4eb0cf2410",
+              "size": 166915118
             }
           }
         }
