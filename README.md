@@ -28,7 +28,7 @@
 >
 > **安装包说明**：
 > - Orca 当前 `1.4.341` 指向 [Lwn666/fn-orca v1.4.341 GitHub Release](https://github.com/Lwn666/fn-orca/releases/tag/v1.4.341) 的未签名 `.fpk`（含真实 `sha256` 与 `size` 校验）。
-> - Agent 浏览器当前 `1.2.43` 指向 [Lwn666/fn-agent-browser v1.2.43-rc.1 GitHub Pre-release](https://github.com/Lwn666/fn-agent-browser/releases/tag/v1.2.43-rc.1) 的**未签名测试包**（基于 `21ccb98` 的本地候选构建，含真实 `sha256` 与 `size` 校验；待第三方许可确认与正式证书签名后方可提交飞牛应用中心）。
+> - Agent 浏览器当前 `1.2.43` 指向 [Lwn666/fn-agent-browser v1.2.43-rc.1 GitHub Pre-release](https://github.com/Lwn666/fn-agent-browser/releases/tag/v1.2.43-rc.1) 的**未签名测试包**（基于 `21ccb98` 的本地候选构建，含真实 `sha256` 与 `size` 校验；待第三方许可确认与正式证书签名后方可提交飞牛应用中心）。该候选包占用 `1.2.43` 版本号（fnOS 版本格式只允许 `x.y.z[-r]`，不能用 SemVer 预发布号；已发布版本按规范不可变），**后续正式签名版将从 `1.2.44` 起发布**，已装 `1.2.43` 的用户届时会正常收到升级提示。
 
 ## 目录结构
 
