@@ -47,15 +47,16 @@
 
 ## 界面预览说明
 
-`Preview/` 目录包含 5 张 `1.2.43` 界面预览图（按 `fnpack.json` 的 `preview_urls` 顺序展示）：
+`Preview/` 目录包含 6 张 `1.2.43` 界面预览图（按 `fnpack.json` 的 `preview_urls` 顺序展示）：
 
-- `Preview/1.png`：桌面端接管视图
-- `Preview/2.png`：手机端模拟视口接管视图
-- `Preview/3.png`：手机端模拟视口首页快捷入口与最近访问
-- `Preview/4.png`：桌面端接管文件上传与下载面板
-- `Preview/5.png`：手机端模拟视口接管文件面板
+- `Preview/1.png`：桌面端 AI 接管与实时浏览（1280×720）
+- `Preview/2.png`：手机端模拟视口 AI 接管与工具栏（375×812）
+- `Preview/3.png`：手机端模拟视口快捷访问首页与最近访问（375×812）
+- `Preview/4.png`：桌面端文件上传与下载管理（1280×720）
+- `Preview/5.png`：桌面端历史记录管理（1280×720，无临时提示遮挡）
+- `Preview/6.png`：手机端模拟视口文件上传与下载管理（375×812）
 
-> 预览图均为 Chromium 离线渲染的示例界面，使用虚构数据与示例域名（`example.org` / `example.com`），不含真实用户、文件或登录态；手机端图片为 `375×812` 模拟视口截图，并非飞牛真机实拍。
+> 预览图均为 1.2.43 真实前端代码（`web/index.html`）在无头 Chromium 中的离线渲染结果，使用完全脱敏的虚构数据（示例用户、示例环境、`example.org` / `example.com`、`dataset-sample.zip` / `report-sample.pdf` 等），不含真实令牌、UID、路径、IP、账号或登录态；手机端图片为 `375×812` 模拟视口截图，并非飞牛真机实拍。
 
 ## 1.2.43 候选版本更新摘要
 

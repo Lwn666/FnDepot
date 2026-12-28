@@ -55,7 +55,8 @@
         "./fn-agent-browser/Preview/2.png",
         "./fn-agent-browser/Preview/3.png",
         "./fn-agent-browser/Preview/4.png",
-        "./fn-agent-browser/Preview/5.png"
+        "./fn-agent-browser/Preview/5.png",
+        "./fn-agent-browser/Preview/6.png"
       ],
       "readme_url": "./fn-agent-browser/README.md",
       "bug_report_url": "https://github.com/Lwn666/fn-agent-browser/issues",
