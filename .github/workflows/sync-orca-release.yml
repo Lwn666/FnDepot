@@ -1,0 +1,200 @@
+name: Sync Orca release
+
+on:
+  schedule:
+    # 每 2 小时检查一次 Lwn666/fn-orca 的最新正式 Release
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要同步的 fn-orca Release tag（留空 = 最新正式 Release）"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-orca-release
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: Lwn666/fn-orca
+  APP_KEY: Orca
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve upstream release
+        id: rel
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api() {
+            curl -fsSL --retry 3 --retry-delay 3 \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "$1"
+          }
+          if [ -n "${INPUT_TAG}" ]; then
+            api "https://api.github.com/repos/${UPSTREAM_REPO}/releases/tags/${INPUT_TAG}" > "${RUNNER_TEMP}/release.json"
+          else
+            api "https://api.github.com/repos/${UPSTREAM_REPO}/releases?per_page=30" > "${RUNNER_TEMP}/releases.json"
+            python3 - <<'PY'
+          import json, os
+          temp = os.environ["RUNNER_TEMP"]
+          rels = json.load(open(f"{temp}/releases.json", encoding="utf-8"))
+          rels = [r for r in rels if not r.get("draft") and not r.get("prerelease")]
+          rels.sort(key=lambda r: r.get("published_at") or "", reverse=True)
+          if not rels:
+              raise SystemExit("no published release found in upstream")
+          json.dump(rels[0], open(f"{temp}/release.json", "w", encoding="utf-8"))
+          PY
+          fi
+
+          python3 - <<'PY' >> "${GITHUB_OUTPUT}"
+          import json, os, re
+          temp = os.environ["RUNNER_TEMP"]
+          rel = json.load(open(f"{temp}/release.json", encoding="utf-8"))
+          tag = rel["tag_name"]
+          assets = {a["name"]: a for a in rel.get("assets", [])}
+          fpk = None
+          for name, asset in assets.items():
+              m = re.match(r"^Orca-(.+)-(x86|arm|all)\.fpk$", name)
+              if m:
+                  fpk = (m.group(1), m.group(2), asset)
+                  break
+          if not fpk:
+              raise SystemExit(f"no Orca-<version>-<arch>.fpk asset in release {tag}")
+          version, arch, asset = fpk
+          digest = asset.get("digest") or ""
+          sha = digest.split(":", 1)[1].lower() if digest.startswith("sha256:") else ""
+          ready = asset.get("state") == "uploaded" and bool(sha)
+          print(f"tag={tag}")
+          print(f"version={version}")
+          print(f"arch={arch}")
+          print(f"asset={asset['name']}")
+          print(f"url={asset['browser_download_url']}")
+          print(f"sha256={sha}")
+          print(f"size={asset['size']}")
+          print(f"ready={'true' if ready else 'false'}")
+          PY
+
+      - name: Compare with fnpack.json
+        id: cmp
+        env:
+          VERSION: ${{ steps.rel.outputs.version }}
+          ARCH: ${{ steps.rel.outputs.arch }}
+          URL: ${{ steps.rel.outputs.url }}
+          SHA256: ${{ steps.rel.outputs.sha256 }}
+          SIZE: ${{ steps.rel.outputs.size }}
+          READY: ${{ steps.rel.outputs.ready }}
+        run: |
+          set -euo pipefail
+          if [ "${READY}" != "true" ]; then
+            echo "::warning::上游 Release 资产尚未就绪（state/digest 缺失），跳过本次同步，下次运行重试"
+            echo "needs_sync=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          python3 - <<'PY' >> "${GITHUB_OUTPUT}"
+          import json, os
+          version = os.environ["VERSION"]
+          arch = os.environ["ARCH"]
+          url = os.environ["URL"]
+          sha = os.environ["SHA256"]
+          size = int(os.environ["SIZE"])
+          app = os.environ["APP_KEY"]
+          data = json.load(open("fnpack.json", encoding="utf-8"))
+          pkg = data["apps"][app].get("releases", {}).get(version, {}).get("packages", {}).get(arch)
+          if pkg and pkg.get("sha256") == sha and pkg.get("size") == size and pkg.get("download_url") == url:
+              print("needs_sync=false")
+              print(f"reason=already synced {app} {version} ({arch}) sha256={sha}")
+          else:
+              print("needs_sync=true")
+              print(f"reason=fnpack.json has {'no entry' if not pkg else 'stale entry'} for {app} {version} ({arch})")
+          PY
+
+      - name: Download and verify FPK
+        if: steps.cmp.outputs.needs_sync == 'true'
+        id: fpk
+        env:
+          ASSET: ${{ steps.rel.outputs.asset }}
+          URL: ${{ steps.rel.outputs.url }}
+          SHA256: ${{ steps.rel.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fSL --retry 3 --retry-delay 5 \
+            -o "${RUNNER_TEMP}/${ASSET}" "${URL}"
+          echo "${SHA256}  ${RUNNER_TEMP}/${ASSET}" | sha256sum -c -
+          echo "path=${RUNNER_TEMP}/${ASSET}" >> "${GITHUB_OUTPUT}"
+
+      - name: Update fnpack.json and README
+        if: steps.cmp.outputs.needs_sync == 'true'
+        env:
+          FPK_PATH: ${{ steps.fpk.outputs.path }}
+          VERSION: ${{ steps.rel.outputs.version }}
+          ARCH: ${{ steps.rel.outputs.arch }}
+          URL: ${{ steps.rel.outputs.url }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          ./scripts/publish-fpk.sh "${FPK_PATH}" \
+            --app "${APP_KEY}" \
+            --version "${VERSION}" \
+            --platform "${ARCH}" \
+            --url "${URL}"
+          python3 - <<'PY'
+          import os, re
+          version = os.environ["VERSION"]
+          tag = os.environ["TAG"]
+          path = "README.md"
+          text = open(path, encoding="utf-8").read()
+          before = text
+          text = re.sub(
+              r"(\|\s*`Orca`\s*\|\s*Orca\s*\|\s*`)[^`]+(`\s*\|)",
+              lambda m: m.group(1) + version + m.group(2),
+              text,
+              count=1,
+          )
+          text = re.sub(
+              r"> \*\*安装包说明\*\*：当前 `[^`]+` 指向 \[Lwn666/fn-orca [^\]]+\]\([^)]+\)",
+              f"> **安装包说明**：当前 `{version}` 指向 [Lwn666/fn-orca {tag} GitHub Release](https://github.com/Lwn666/fn-orca/releases/tag/{tag})",
+              text,
+              count=1,
+          )
+          if text != before:
+              open(path, "w", encoding="utf-8").write(text)
+              print("README.md updated")
+          else:
+              print("README.md unchanged")
+          PY
+          python3 -c "import json;json.load(open('fnpack.json',encoding='utf-8'));print('fnpack.json valid')"
+          git --no-pager diff --stat
+
+      - name: Commit and push
+        if: steps.cmp.outputs.needs_sync == 'true'
+        env:
+          VERSION: ${{ steps.rel.outputs.version }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fnpack.json README.md
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(Orca): sync ${TAG} from fn-orca release"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
