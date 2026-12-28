@@ -10,6 +10,22 @@
 - 统一网关入口（飞牛桌面打开）+ 可选 TCP 直连（默认关闭，密码登录）；
 - 配对链接展示与刷新、启停/重启服务端、日志查看、授权说明。
 
+## 界面预览
+
+> 以下截图由脱敏示例数据渲染生成，不含真实 IP、账号或密钥。
+
+### 1. 工作台（3 步就绪条 + 配对与服务卡片）
+![工作台](https://raw.githubusercontent.com/Lwn666/FnDepot/main/Orca/Preview/1.png)
+
+### 2. Agents 与中转站（多中转站列表 + Agent 列表）
+![Agents 与中转站](https://raw.githubusercontent.com/Lwn666/FnDepot/main/Orca/Preview/2.png)
+
+### 3. Agent 配置抽屉（绑定中转站、脱敏环境变量与测试入口）
+![Agent 配置抽屉](https://raw.githubusercontent.com/Lwn666/FnDepot/main/Orca/Preview/3.png)
+
+### 4. 系统与日志（访问安全 + 运行日志）
+![系统与日志](https://raw.githubusercontent.com/Lwn666/FnDepot/main/Orca/Preview/4.png)
+
 ## 架构
 
 ```
