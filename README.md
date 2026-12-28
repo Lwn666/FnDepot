@@ -86,6 +86,17 @@ FnDepot/
 -h, --help                 显示帮助信息
 ```
 
+## 自动同步（GitHub Actions）
+
+[`.github/workflows/sync-orca-release.yml`](./.github/workflows/sync-orca-release.yml) 会定时（每 2 小时）检查 [Lwn666/fn-orca](https://github.com/Lwn666/fn-orca) 的最新正式 Release：
+
+1. 用仓库自带的 `GITHUB_TOKEN` 读取上游 Release（fn-orca 是公开仓库，**无需额外配置 Secret**）；
+2. 与 `fnpack.json` 中对应版本的 `sha256` / `size` / `download_url` 比对，一致则跳过；
+3. 有新版本时下载 `.fpk`，校验 GitHub 资产 digest 后再跑一遍 `sha256sum -c`；
+4. 调用 `scripts/publish-fpk.sh` 写入 `fnpack.json`，同步更新本 README 的版本行，然后提交推送 `main`。
+
+也可以手动触发：Actions → **Sync Orca release** → Run workflow，可填写指定 `tag`（例如 `v1.4.341`）补同步某个版本。
+
 ## 校验与提交
 
 ```bash
