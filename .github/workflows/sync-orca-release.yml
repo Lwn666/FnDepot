@@ -166,12 +166,21 @@ jobs:
               text,
               count=1,
           )
-          text = re.sub(
-              r"> \*\*安装包说明\*\*：当前 `[^`]+` 指向 \[Lwn666/fn-orca [^\]]+\]\([^)]+\)",
-              f"> **安装包说明**：当前 `{version}` 指向 [Lwn666/fn-orca {tag} GitHub Release](https://github.com/Lwn666/fn-orca/releases/tag/{tag})",
-              text,
-              count=1,
-          )
+          out = []
+          for line in text.splitlines(keepends=True):
+              if "Orca 当前 `" in line and "[Lwn666/fn-orca" in line:
+                  m = re.search(r"Orca 当前 `([^`]+)`", line)
+                  if m and m.group(1) != version:
+                      line = line.replace(f"`{m.group(1)}`", f"`{version}`")
+                      line = line.replace(f"fn-orca v{m.group(1)}", f"fn-orca v{version}")
+                      line = line.replace(f"/tag/v{m.group(1)}", f"/tag/{tag}")
+                      line = line.replace(f"fn-orca {m.group(1)}", f"fn-orca {tag}")
+                  t = re.search(r"/releases/tag/([^)\s]+)", line)
+                  if t and t.group(1) != tag:
+                      line = line.replace(f"/releases/tag/{t.group(1)}", f"/releases/tag/{tag}")
+                      line = line.replace(f"fn-orca {t.group(1)}", f"fn-orca {tag}")
+              out.append(line)
+          text = "".join(out)
           if text != before:
               open(path, "w", encoding="utf-8").write(text)
               print("README.md updated")
